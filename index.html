@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+
+<html lang="zh-TW">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>奇美月 教學共識營 報名表</title>
+
+    <style>
+
+        /* 引入 Google Fonts - Pacifico用於標題的夢幻感，Noto Sans TC用於內文的清晰度 */
+
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Noto+Sans+TC:wght@400;700&display=swap');
+
+ 
+
+        :root {
+
+            --hermes-orange: #FF4500; /* 愛馬仕橘 (近似) */
+
+            --disney-pink: #E91E63;  /* 迪士尼粉紅色 */
+
+            --disney-gold: #FFD700;  /* 金色/黃色 */
+
+            --form-bg: rgba(255, 255, 255, 0.95);
+
+        }
+
+ 
+
+        body {
+
+            font-family: 'Noto Sans TC', sans-serif;
+
+            margin: 0;
+
+            padding: 0;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            min-height: 100vh;
+
+            /* 背景保持靜態淺金色 */
+
+            background-color: #FFF8E1;
+
+            color: #333;
+
+            /* 移除 overflow: hidden; 讓頁面更標準 */
+
+            position: relative;
+
+        }
+
+ 
+
+        .container {
+
+            background-color: var(--form-bg);
+
+            padding: 40px 60px;
+
+            border-radius: 25px;
+
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+
+            text-align: center;
+
+            max-width: 700px;
+
+            width: 90%;
+
+            position: relative;
+
+            z-index: 1;
+
+            border: 5px solid var(--disney-gold); /* 金色邊框 */
+
+            transition: transform 0.3s ease-in-out;
+
+        }
+
+ 
+
+        .container:hover {
+
+            transform: scale(1.01);
+
+        }
+
+ 
+
+        h1 {
+
+            font-family: 'Pacifico', cursive;
+
+            color: var(--disney-pink);
+
+            font-size: 3em;
+
+            margin-bottom: 5px;
+
+            text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.2);
+
+            letter-spacing: 1px;
+
+        }
+
+ 
+
+        .event-info {
+
+            color: #555;
+
+            font-weight: 400;
+
+            margin-bottom: 25px;
+
+            padding-bottom: 10px;
+
+            border-bottom: 1px dashed #ccc;
+
+        }
+
+       
+
+        .event-info strong {
+
+            color: #000;
+
+        }
+
+ 
+
+        .form-group {
+
+            margin-bottom: 20px;
+
+            text-align: left;
+
+        }
+
+ 
+
+        .form-group label {
+
+            display: block;
+
+            margin-bottom: 8px;
+
+            color: #555;
+
+            font-weight: bold;
+
+            font-size: 1.1em;
+
+        }
+
+ 
+
+        .input-text,
+
+        .input-select {
+
+            width: calc(100% - 24px);
+
+            padding: 12px;
+
+            border: 2px solid var(--disney-gold);
+
+            border-radius: 10px;
+
+            font-size: 1em;
+
+            transition: all 0.3s ease;
+
+            background-color: #FFFDE7; /* 淺黃色背景 */
+
+            color: #333;
+
+        }
+
+ 
+
+        .input-text:focus,
+
+        .input-select:focus {
+
+            border-color: var(--disney-pink);
+
+            box-shadow: 0 0 8px rgba(233, 30, 99, 0.4);
+
+            outline: none;
+
+            background-color: #FFFFFF;
+
+        }
+
+ 
+
+        .radio-group {
+
+            background-color: #FFF9C4;
+
+            padding: 15px;
+
+            border-radius: 12px;
+
+            border: 1px solid var(--disney-gold);
+
+        }
+
+       
+
+        .radio-group-options {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 15px;
+
+            margin-top: 10px;
+
+        }
+
+       
+
+        .radio-group-options label {
+
+            font-size: 1em;
+
+            font-weight: normal;
+
+            cursor: pointer;
+
+            padding: 8px 12px;
+
+            border-radius: 20px;
+
+            background-color: #FFFFFF;
+
+            border: 1px solid #ccc;
+
+            transition: all 0.2s;
+
+        }
+
+       
+
+        .radio-group-options input[type="radio"] {
+
+            display: none; /* 隱藏原生 Radio */
+
+        }
+
+       
+
+        .radio-group-options input[type="radio"]:checked + label {
+
+            background-color: var(--disney-pink);
+
+            color: white;
+
+            border-color: var(--disney-pink);
+
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+
+        }
+
+ 
+
+        button {
+
+            background-color: var(--hermes-orange);
+
+            color: white;
+
+            padding: 15px 35px;
+
+            border: none;
+
+            border-radius: 30px;
+
+            font-size: 1.3em;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+
+            margin-top: 30px;
+
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+
+            letter-spacing: 2px;
+
+            position: relative;
+
+        }
+
+ 
+
+        button:hover {
+
+            background-color: var(--disney-pink);
+
+            transform: translateY(-3px) scale(1.05);
+
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+
+        }
+
+       
+
+        .footer-note {
+
+            margin-top: 20px;
+
+            font-size: 0.9em;
+
+            color: #888;
+
+        }
+
+       
+
+        /* 狀態訊息區塊 */
+
+        #statusMessage {
+
+            margin-top: 15px;
+
+            padding: 10px;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+
+            display: none;
+
+        }
+
+        .status-success {
+
+            background-color: #d4edda;
+
+            color: #155724;
+
+        }
+
+        .status-error {
+
+            background-color: #f8d7da;
+
+            color: #721c24;
+
+        }
+
+       
+
+        /* [移除處] 移除迪士尼風格星星裝飾的 CSS 樣式 */
+
+       
+
+        /* [移除處] 移除 @keyframes twinkle */
+
+ 
+
+        /* 響應式設計 (不變) */
+
+        @media (max-width: 768px) {
+
+            .container {
+
+                padding: 30px 20px;
+
+                width: 95%;
+
+            }
+
+ 
+
+            h1 {
+
+                font-size: 2.2em;
+
+            }
+
+ 
+
+            .event-info {
+
+                font-size: 0.9em;
+
+            }
+
+ 
+
+            .input-text,
+
+            .input-select {
+
+                width: calc(100% - 20px);
+
+                padding: 10px;
+
+            }
+
+ 
+
+            button {
+
+                padding: 12px 25px;
+
+                font-size: 1.1em;
+
+            }
+
+           
+
+            .radio-group-options {
+
+                flex-direction: column;
+
+                gap: 10px;
+
+            }
+
+           
+
+            .radio-group-options label {
+
+                text-align: center;
+
+            }
+
+        }
+
+    </style>
+
+    <!-- [新增] 移除魔法火花效果所需的 CSS 關鍵影格 (如果有) -->
+
+    <style>
+
+        /* 雖然魔法火花在 JS 中生成，但確保移除任何殘留的 CSS 動畫 */
+
+        .magic-sparkle {
+
+            /* 保持空的，確保沒有意外的動畫定義 */
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- [移除處] 移除迪士尼風格的裝飾星星 -->
+
+ 
+
+    <div class="container">
+
+        <h1>奇美月─教學共識營</h1>
+
+        <div class="event-info">
+
+            <strong>主辦單位：</strong>奇美醫院教學部<br>
+
+            <strong>日期與地點：</strong> 2025 年 11 月 23 日 (日) 14:00-17:00 於 奇美博物館豐收廳
+
+        </div>
+
+       
+
+        <!-- 表單提交 URL：已更新為您的 Apps Script 網址 -->
+
+        <form id="registrationForm" onsubmit="handleFormSubmit(event)">
+
+           
+
+            <!-- 欄位 1: 姓名 -->
+
+            <div class="form-group">
+
+                <label for="name">姓名:</label>
+
+                <input type="text" id="name" name="name" class="input-text" placeholder="請輸入您的姓名" required>
+
+            </div>
+
+ 
+
+            <!-- 欄位 2: 電子郵件 (Email) -->
+
+            <div class="form-group">
+
+                <label for="email">電子郵件 (Email):</label>
+
+                <input type="email" id="email" name="email" class="input-text" placeholder="請輸入您的電子郵件" required>
+
+            </div>
+
+           
+
+            <!-- 欄位 3: 單位 -->
+
+            <div class="form-group">
+
+                <label for="unit">單位:</label>
+
+                <input type="text" id="unit" name="unit" class="input-text" placeholder="請輸入您所屬單位" required>
+
+            </div>
+
+ 
+
+            <!-- 欄位 4: 職稱 (必填：醫師, 護理師, 醫事人員, 行政人員, 其他) -->
+
+            <div class="form-group radio-group">
+
+                <label>職稱 (必填):</label>
+
+                <div class="radio-group-options">
+
+                    <input type="radio" id="doc" name="title" value="醫師" required><label for="doc">醫師</label>
+
+                    <input type="radio" id="nurse" name="title" value="護理師"><label for="nurse">護理師</label>
+
+                    <input type="radio" id="medical_staff" name="title" value="醫事人員"><label for="medical_staff">醫事人員</label>
+
+                    <input type="radio" id="admin" name="title" value="行政人員"><label for="admin">行政人員</label>
+
+                    <input type="radio" id="other" name="title" value="其他"><label for="other">其他</label>
+
+                </div>
+
+            </div>
+
+ 
+
+            <button type="submit" id="submitButton">確認報名 (點此進入豐收廳)</button>
+
+           
+
+            <!-- 狀態訊息 -->
+
+            <div id="statusMessage" role="alert"></div>
+
+ 
+
+            <p class="footer-note">本報名資料僅供本次研討會聯繫與餐點統計使用。</p>
+
+        </form>
+
+    </div>
+
+ 
+
+    <script>
+
+        // Apps Script 部署後的 URL (已更新)
+
+        const SUBMIT_URL = 'https://script.google.com/macros/s/AKfycbx_RhyUq9ohQEQteUEbfHvvS8ptagGoEYsDBuZe4v6F_OBQ-gIZ_MUGLhx9aVCwXVS6/exec';
+
+ 
+
+        // [移除處] 魔法火花效果：已移除 document.addEventListener('mousemove', ...) 函式。
+
+ 
+
+        /**
+
+         * 處理表單提交的非同步函式
+
+         * @param {Event} event 提交事件
+
+         */
+
+        async function handleFormSubmit(event) {
+
+            event.preventDefault();
+
+ 
+
+            const form = document.getElementById('registrationForm');
+
+            const statusMessage = document.getElementById('statusMessage');
+
+            const submitButton = document.getElementById('submitButton');
+
+ 
+
+            // 禁用按鈕並顯示處理中狀態
+
+            submitButton.disabled = true;
+
+            submitButton.textContent = '報名資料傳送中...';
+
+            statusMessage.style.display = 'none';
+
+ 
+
+            // 獲取表單數據
+
+            const formData = new FormData(form);
+
+           
+
+            try {
+
+                // 使用 fetch 進行 POST 請求
+
+                const response = await fetch(SUBMIT_URL, {
+
+                    method: 'POST',
+
+                    body: formData, // 直接傳送 FormData
+
+                });
+
+ 
+
+                // Apps Script 返回的結果是 JSON 格式
+
+                const result = await response.json();
+
+ 
+
+                if (result.result === 'success') {
+
+                    // 成功處理
+
+                    statusMessage.innerHTML = '✅ <strong>報名成功！</strong> 您的資料已匯入試算表。';
+
+                    statusMessage.className = 'status-success';
+
+                    form.reset(); // 清空表單
+
+                } else {
+
+                    // 服務器端錯誤處理 (Apps Script 錯誤)
+
+                    statusMessage.innerHTML = `❌ <strong>報名失敗！</strong> 伺服器錯誤：${result.message} (請檢查 Apps Script 日誌)`;
+
+                    statusMessage.className = 'status-error';
+
+                }
+
+            } catch (error) {
+
+                // 網路或連線錯誤
+
+                console.error('Submission Error:', error);
+
+                statusMessage.innerHTML = '❌ <strong>報名失敗！</strong> 無法連線到伺服器，請檢查網路。';
+
+                statusMessage.className = 'status-error';
+
+            } finally {
+
+                // 無論成功或失敗，都恢復按鈕並顯示訊息
+
+                submitButton.disabled = false;
+
+                submitButton.textContent = '確認報名 (點此進入豐收廳)';
+
+                statusMessage.style.display = 'block';
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
